@@ -67,6 +67,10 @@ options:
             - 'disable'
     location_replace:
         description:
+            - Value of Replacement String when using redirect or redirect-301.
+        type: string
+    location_replace:
+        description:
             - Value of Replacement String.
         type: string
     body_replace:
@@ -265,7 +269,7 @@ def replace_key(src_dict, rep_dict):
 def add_obj(module, connection):
     url = obj_url
     if 'action_type' in module.params:
-        if module.params['action_type'] == 'http-request-body-rewrite' or module.params['action_type'] == 'http-response-body-rewrite': #or module.params['action_type'] == 'http-header-rewrite':
+        if module.params['action_type'] == 'http-request-body-rewrite' or module.params['action_type'] == 'http-response-body-rewrite' or module.params['action_type'] == 'redirect-301' or module.params['action_type'] == 'redirect': #or module.params['action_type'] == 'http-header-rewrite':
             url = entry_url
         else:
             url = obj_url
@@ -392,6 +396,7 @@ def main():
         referer_status=dict(type='str'),
         referer_use_pserver=dict(type='str'),
         referer=dict(type='str'),
+        location=dict(type='str'),
         location_replace=dict(type='str'),
         location_status=dict(type='str'),
         http_method_status=dict(type='str'),
