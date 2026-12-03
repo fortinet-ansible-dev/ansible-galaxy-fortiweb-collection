@@ -65,7 +65,7 @@ options:
         choices:
             - 'enable'
             - 'disable'
-    location_replace:
+    location:
         description:
             - Value of Replacement String when using redirect or redirect-301.
         type: string
